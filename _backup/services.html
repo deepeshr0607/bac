@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - BrickBase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">BrickBase</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="properties.html">Properties</a></li>
+                <li><a href="professionals.html">Professionals</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="dashboard.html">Project Management</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="login.html" class="btn-primary nav-cta-guest" id="nav-cta-guest">Get Started</a>
+                <div class="nav-profile" id="nav-profile" style="display: none;">
+                    <button type="button" class="nav-profile-trigger" id="nav-profile-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span class="nav-avatar" id="nav-avatar">U</span>
+                        <span class="nav-user-name" id="nav-user-name">User</span>
+                        <span class="nav-dropdown-arrow" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="nav-dropdown" id="nav-dropdown" hidden>
+                        <a href="dashboard.html">Dashboard</a>
+                        <a href="settings.html">Settings</a>
+                        <button type="button" class="nav-dropdown-logout" id="nav-logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-content">
+            <span class="section-tag">COMPREHENSIVE TOOLS</span>
+            <h1 class="page-title">Our Services</h1>
+            <p class="page-subtitle">Professional design, estimation, and project management tools for your construction needs</p>
+        </div>
+    </section>
+
+    <section class="services-overview">
+        <div class="services-grid-large">
+            <div class="service-card-large">
+                <div class="service-number">01</div>
+                <h2>Cost Estimation Tool</h2>
+                <p>Get accurate construction cost estimates instantly with our intelligent calculator. Input your project details and receive detailed breakdowns.</p>
+                <ul class="service-features">
+                    <li>✓ Material cost calculations</li>
+                    <li>✓ Labor cost estimates</li>
+                    <li>✓ Equipment rental pricing</li>
+                    <li>✓ Regional cost adjustments</li>
+                    <li>✓ PDF report generation</li>
+                </ul>
+                <button class="btn-service">Try Cost Estimator</button>
+            </div>
+
+            <div class="service-card-large">
+                <div class="service-number">02</div>
+                <h2>Design Services</h2>
+                <p>Work with professional architects and interior designers to bring your vision to life with custom design packages.</p>
+                <ul class="service-features">
+                    <li>✓ 3D architectural renderings</li>
+                    <li>✓ Interior design concepts</li>
+                    <li>✓ Floor plan development</li>
+                    <li>✓ Material selection guidance</li>
+                    <li>✓ Virtual walkthroughs</li>
+                </ul>
+                <form action="underconstruction.html">
+                    <button class="btn-service">Explore Designs</button>
+                </form>
+                
+            </div>
+
+            <div class="service-card-large">
+                <div class="service-number">03</div>
+                <h2>Project Management</h2>
+                <p>Comprehensive project management platform to track progress, manage teams, and ensure timely completion.</p>
+                <ul class="service-features">
+                    <li>✓ Timeline tracking</li>
+                    <li>✓ Budget management</li>
+                    <li>✓ Team collaboration</li>
+                    <li>✓ Document storage</li>
+                    <li>✓ Progress reports</li>
+                </ul>
+                <form action="dashboard.html">
+                    <button class="btn-service">Start Managing</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="cost-estimator">
+        <div class="estimator-header">
+            <h2>Construction Cost Estimator</h2>
+            <p>Calculate your project costs in minutes</p>
+        </div>
+        
+        <div class="estimator-container">
+            <div class="estimator-form">
+                <div class="form-section">
+                    <h3>Project Details</h3>
+                    <div class="form-group">
+                        <label>Project Type</label>
+                        <select class="form-input">
+                            <option>New Construction</option>
+                            <option>Renovation</option>
+                            <option>Addition</option>
+                            <option>Remodeling</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Property Type</label>
+                        <select class="form-input">
+                            <option>Residential - Single Family</option>
+                            <option>Residential - Multi Family</option>
+                            <option>Commercial - Office</option>
+                            <option>Commercial - Retail</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Area (sq ft)</label>
+                        <input type="number" class="form-input" placeholder="2500" value="2500">
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Floors</label>
+                        <input type="number" class="form-input" placeholder="2" value="2">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Quality & Features</h3>
+                    <div class="form-group">
+                        <label>Construction Quality</label>
+                        <select class="form-input" id="estimator-quality">
+                            <option>Standard</option>
+                            <option>Premium</option>
+                            <option>Luxury</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" class="form-input" placeholder="Enter city or zip code">
+                    </div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked> Include Foundation
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked> Include HVAC System
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox"> Solar Panels
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox"> Smart Home Features
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn-calculate">Calculate Estimate</button>
+            </div>
+
+            <div class="estimator-results">
+                <div class="results-card">
+                    <h3>Estimated Cost Breakdown</h3>
+                    <div class="total-cost">
+                        <div class="cost-label">Total Estimated Cost</div>
+                        <div class="cost-value">₹42.5 Lakh</div>
+                        <div class="cost-range">Range: ₹38 Lakh - ₹47 Lakh</div>
+                    </div>
+                    
+                    <div class="cost-breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Materials</span>
+                            <span class="breakdown-bar">
+                                <span class="bar-fill" style="width: 45%"></span>
+                            </span>
+                            <span class="breakdown-value">₹19.1 Lakh</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Labor</span>
+                            <span class="breakdown-bar">
+                                <span class="bar-fill" style="width: 35%"></span>
+                            </span>
+                            <span class="breakdown-value">₹14.9 Lakh</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Equipment</span>
+                            <span class="breakdown-bar">
+                                <span class="bar-fill" style="width: 12%"></span>
+                            </span>
+                            <span class="breakdown-value">₹5.1 Lakh</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Permits & Fees</span>
+                            <span class="breakdown-bar">
+                                <span class="bar-fill" style="width: 8%"></span>
+                            </span>
+                            <span class="breakdown-value">₹3.4 Lakh</span>
+                        </div>
+                    </div>
+
+                    <div class="cost-notes">
+                        <p><strong>Note:</strong> This is an estimated cost based on average market rates. Actual costs may vary based on specific materials, local labor rates, and project complexity.</p>
+                    </div>
+
+                    <button class="btn-download">Download Detailed Report</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="additional-services">
+        <h2>Additional Services</h2>
+        <div class="services-grid">
+            <div class="service-item">
+                <div class="service-icon">📋</div>
+                <h3>Permit Assistance</h3>
+                <p>Navigate complex building permit requirements with expert guidance and documentation support.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🔍</div>
+                <h3>Site Inspection</h3>
+                <p>Professional site inspections to assess conditions and identify potential challenges.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">📊</div>
+                <h3>Feasibility Studies</h3>
+                <p>Comprehensive analysis of project viability, costs, and potential return on investment.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🛠️</div>
+                <h3>Quality Control</h3>
+                <p>Regular quality inspections throughout construction to ensure standards are met.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">💼</div>
+                <h3>Legal Consultation</h3>
+                <p>Legal experts to review contracts, agreements, and ensure compliance.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🌱</div>
+                <h3>Sustainability Consulting</h3>
+                <p>Green building strategies and sustainable construction practices for eco-friendly projects.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Need a Custom Service Package?</h2>
+            <p>Contact our team to discuss your specific requirements and get a tailored solution</p>
+            <button class="btn-hero">Schedule Consultation</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <span class="logo-icon">◆</span>
+                    <span class="logo-text">BrickBase</span>
+                </div>
+                <p>Your trusted partner in real estate and construction excellence.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="properties.html">Properties</a></li>
+                    <li><a href="professionals.html">Professionals</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BrickBase. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

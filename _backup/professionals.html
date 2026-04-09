@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professionals - BrickBase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">BrickBase</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="properties.html">Properties</a></li>
+                <li><a href="professionals.html" class="active">Professionals</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="dashboard.html">Project Management</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="login.html" class="btn-primary nav-cta-guest" id="nav-cta-guest">Get Started</a>
+                <div class="nav-profile" id="nav-profile" style="display: none;">
+                    <button type="button" class="nav-profile-trigger" id="nav-profile-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span class="nav-avatar" id="nav-avatar">U</span>
+                        <span class="nav-user-name" id="nav-user-name">User</span>
+                        <span class="nav-dropdown-arrow" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="nav-dropdown" id="nav-dropdown" hidden>
+                        <a href="dashboard.html">Dashboard</a>
+                        <a href="settings.html">Settings</a>
+                        <button type="button" class="nav-dropdown-logout" id="nav-logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-content">
+            <span class="section-tag">VERIFIED EXPERTS</span>
+            <h1 class="page-title">Find Your Perfect Team</h1>
+            <p class="page-subtitle">Connect with certified builders, architects, engineers, and construction professionals</p>
+        </div>
+    </section>
+
+    <section class="categories-section">
+        <div class="categories-scroll">
+            <button class="category-tag active">All Professionals</button>
+            <button class="category-tag">Architects</button>
+            <button class="category-tag">Builders</button>
+            <button class="category-tag">Civil Engineers</button>
+            <button class="category-tag">Interior Designers</button>
+            <button class="category-tag">Contractors</button>
+            <button class="category-tag">Project Managers</button>
+        </div>
+    </section>
+
+    <section class="professionals-section">
+        <div class="professionals-header">
+            <h2>Verified Professionals</h2>
+            <button type="button" class="btn-primary" id="professionals-add-btn">+ Add Profile  </button>
+        </div>
+
+        <div class="dashboard-form-section" id="professionals-add-section" style="display: none; margin-bottom: 24px;">
+            <h3 style="margin-bottom: 16px;">Add New Professional</h3>
+            <form id="professionals-add-form" class="dashboard-inline-form">
+                <div class="dashboard-form-row">
+                    <div class="dashboard-form-field">
+                        <label for="prof-name">Full Name</label>
+                        <input type="text" id="prof-name" name="name" placeholder="e.g. John Doe" required>
+                    </div>
+                    <div class="dashboard-form-field">
+                        <label for="prof-role">Professional Role</label>
+                        <select id="prof-role" name="role" required>
+                            <option value="">Select Role</option>
+                            <option value="Architect">Architect</option>
+                            <option value="Civil Engineer">Civil Engineer</option>
+                            <option value="Interior Designer">Interior Designer</option>
+                            <option value="General Contractor">General Contractor</option>
+                            <option value="Project Manager">Project Manager</option>
+                            <option value="Licensed Builder">Licensed Builder</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="dashboard-form-row">
+                    <div class="dashboard-form-field">
+                        <label for="prof-location">Location</label>
+                        <input type="text" id="prof-location" name="location" placeholder="e.g. Mumbai, Maharashtra" required>
+                    </div>
+                    <div class="dashboard-form-field">
+                        <label for="prof-experience">Years of Experience</label>
+                        <input type="number" id="prof-experience" name="experience" placeholder="e.g. 10" min="1" required>
+                    </div>
+                </div>
+                <div class="dashboard-form-row">
+                    <div class="dashboard-form-field">
+                        <label for="prof-projects">Number of Projects</label>
+                        <input type="number" id="prof-projects" name="projects" placeholder="e.g. 50" min="1" required>
+                    </div>
+                    <div class="dashboard-form-field">
+                        <label for="prof-email">Email</label>
+                        <input type="email" id="prof-email" name="email" placeholder="professional@email.com" required>
+                    </div>
+                </div>
+                <div class="dashboard-form-row">
+                    <div class="dashboard-form-field">
+                        <label for="prof-phone">Phone</label>
+                        <input type="tel" id="prof-phone" name="phone" placeholder="+91 98765 43210">
+                    </div>
+                    <div class="dashboard-form-field">
+                        <label for="prof-image">Profile Image URL</label>
+                        <input type="text" id="prof-image" name="image" placeholder="https://...">
+                    </div>
+                </div>
+                <div class="dashboard-form-row">
+                    <div class="dashboard-form-field">
+                        <label for="prof-tags">Tags (comma-separated)</label>
+                        <input type="text" id="prof-tags" name="tags" placeholder="e.g. Residential, Commercial, Modern">
+                    </div>
+                </div>
+                <div class="dashboard-form-actions">
+                    <button type="submit" class="btn-primary-small">Save Professional</button>
+                    <button type="button" class="btn-outline-small" id="professionals-cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="professionals-grid" id="professionals-grid">
+            <div class="professional-card">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya Sharma">
+                        <div class="verified-badge">✓</div>
+                    </div>
+                    <div class="professional-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.9 (127)</span>
+                    </div>
+                </div>
+                <div class="professional-info">
+                    <h3>Priya Sharma</h3>
+                    <p class="professional-role">Senior Architect</p>
+                    <p class="professional-location">📍 Mumbai, Maharashtra</p>
+                    <div class="professional-tags">
+                        <span class="tag">Residential</span>
+                        <span class="tag">Commercial</span>
+                        <span class="tag">Sustainable</span>
+                    </div>
+                    <div class="professional-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">15+</div>
+                            <div class="stat-label">Years Exp.</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">85</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                    </div>
+                    <button class="btn-contact">Contact Professional</button>
+                </div>
+            </div>
+
+            <div class="professional-card">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Rajesh Iyer">
+                        <div class="verified-badge">✓</div>
+                    </div>
+                    <div class="professional-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">5.0 (94)</span>
+                    </div>
+                </div>
+                <div class="professional-info">
+                    <h3>Rajesh Iyer</h3>
+                    <p class="professional-role">Civil Engineer</p>
+                    <p class="professional-location">📍 Bangalore, Karnataka</p>
+                    <div class="professional-tags">
+                        <span class="tag">Structural</span>
+                        <span class="tag">Foundation</span>
+                        <span class="tag">Commercial</span>
+                    </div>
+                    <div class="professional-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">12+</div>
+                            <div class="stat-label">Years Exp.</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">68</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                    </div>
+                    <button class="btn-contact">Contact Professional</button>
+                </div>
+            </div>
+
+            <div class="professional-card featured">
+                <div class="featured-label">Top Rated</div>
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Ananya Reddy">
+                        <div class="verified-badge">✓</div>
+                    </div>
+                    <div class="professional-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">5.0 (156)</span>
+                    </div>
+                </div>
+                <div class="professional-info">
+                    <h3>Ananya Reddy</h3>
+                    <p class="professional-role">Interior Designer</p>
+                    <p class="professional-location">📍 Hyderabad, Telangana</p>
+                    <div class="professional-tags">
+                        <span class="tag">Modern</span>
+                        <span class="tag">Luxury</span>
+                        <span class="tag">Residential</span>
+                    </div>
+                    <div class="professional-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">18+</div>
+                            <div class="stat-label">Years Exp.</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">142</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                    </div>
+                    <button class="btn-contact">Contact Professional</button>
+                </div>
+            </div>
+
+            <div class="professional-card">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Vikram Singh">
+                        <div class="verified-badge">✓</div>
+                    </div>
+                    <div class="professional-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.8 (103)</span>
+                    </div>
+                </div>
+                <div class="professional-info">
+                    <h3>Vikram Singh</h3>
+                    <p class="professional-role">General Contractor</p>
+                    <p class="professional-location">📍 Delhi NCR</p>
+                    <div class="professional-tags">
+                        <span class="tag">Remodeling</span>
+                        <span class="tag">Custom Homes</span>
+                        <span class="tag">Additions</span>
+                    </div>
+                    <div class="professional-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">20+</div>
+                            <div class="stat-label">Years Exp.</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">198</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                    </div>
+                    <button class="btn-contact">Contact Professional</button>
+                </div>
+            </div>
+
+            <div class="professional-card">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <img src="https://randomuser.me/api/portraits/women/47.jpg" alt="Meera Nair">
+                        <div class="verified-badge">✓</div>
+                    </div>
+                    <div class="professional-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.9 (87)</span>
+                    </div>
+                </div>
+                <div class="professional-info">
+                    <h3>Meera Nair</h3>
+                    <p class="professional-role">Project Manager</p>
+                    <p class="professional-location">📍 Chennai, Tamil Nadu</p>
+                    <div class="professional-tags">
+                        <span class="tag">Large Projects</span>
+                        <span class="tag">Commercial</span>
+                        <span class="tag">Timelines</span>
+                    </div>
+                    <div class="professional-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">10+</div>
+                            <div class="stat-label">Years Exp.</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">52</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                    </div>
+                    <button class="btn-contact">Contact Professional</button>
+                </div>
+            </div>
+
+            <div class="professional-card">
+                <div class="professional-header">
+                    <div class="professional-avatar">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Arjun Kapoor">
+                        <div class="verified-badge">✓</div>
+                    </div>
+                    <div class="professional-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">5.0 (76)</span>
+                    </div>
+                </div>
+                <div class="professional-info">
+                    <h3>Arjun Kapoor</h3>
+                    <p class="professional-role">Licensed Builder</p>
+                    <p class="professional-location">📍 Pune, Maharashtra</p>
+                    <div class="professional-tags">
+                        <span class="tag">New Construction</span>
+                        <span class="tag">Residential</span>
+                        <span class="tag">Energy Efficient</span>
+                    </div>
+                    <div class="professional-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">14+</div>
+                            <div class="stat-label">Years Exp.</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">91</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                    </div>
+                    <button class="btn-contact">Contact Professional</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="load-more">
+            <button class="btn-secondary">Load More Professionals</button>
+        </div>
+    </section>
+
+    <section class="trust-section">
+        <h2>Why Choose Verified Professionals?</h2>
+        <div class="trust-grid">
+            <div class="trust-item">
+                <div class="trust-icon">✓</div>
+                <h3>Fully Verified</h3>
+                <p>All credentials, licenses, and certifications thoroughly checked</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">★</div>
+                <h3>Rated & Reviewed</h3>
+                <p>Real reviews from verified clients on completed projects</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🛡️</div>
+                <h3>Insured & Bonded</h3>
+                <p>All professionals carry proper insurance and bonding</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">📋</div>
+                <h3>Portfolio Verified</h3>
+                <p>Completed project portfolios with photos and references</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <span class="logo-icon">◆</span>
+                    <span class="logo-text">BrickBase</span>
+                </div>
+                <p>Your trusted partner in real estate and construction excellence.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="properties.html">Properties</a></li>
+                    <li><a href="professionals.html">Professionals</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BrickBase. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

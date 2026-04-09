@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - BrickBase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="settings-page">
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">BrickBase</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="properties.html">Properties</a></li>
+                <li><a href="professionals.html">Professionals</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="login.html" class="btn-primary nav-cta-guest" id="nav-cta-guest">Get Started</a>
+                <div class="nav-profile" id="nav-profile" style="display: none;">
+                    <button type="button" class="nav-profile-trigger" id="nav-profile-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span class="nav-avatar" id="nav-avatar">U</span>
+                        <span class="nav-user-name" id="nav-user-name">User</span>
+                        <span class="nav-dropdown-arrow" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="nav-dropdown" id="nav-dropdown" hidden>
+                        <a href="dashboard.html">Dashboard</a>
+                        <a href="settings.html">Settings</a>
+                        <button type="button" class="nav-dropdown-logout" id="nav-logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="settings-main">
+        <div class="settings-container">
+            <h1 class="settings-title">Settings</h1>
+
+            <section class="settings-section">
+                <h2>Profile Settings</h2>
+                <form id="settings-profile-form" class="settings-form">
+                    <div class="settings-field">
+                        <label for="settings-name">Full Name</label>
+                        <input type="text" id="settings-name" name="name" placeholder="Your full name" required>
+                    </div>
+                    <div class="settings-field">
+                        <label for="settings-email">Email</label>
+                        <input type="email" id="settings-email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="settings-field">
+                        <label for="settings-phone">Phone</label>
+                        <input type="tel" id="settings-phone" name="phone" placeholder="e.g. 9876543210">
+                    </div>
+                    <p class="settings-message" id="settings-profile-message" aria-live="polite"></p>
+                    <button type="submit" class="btn-settings">Save Changes</button>
+                </form>
+            </section>
+
+            <section class="settings-section">
+                <h2>Change Password</h2>
+                <form id="settings-password-form" class="settings-form">
+                    <div class="settings-field">
+                        <label for="settings-current-password">Current Password</label>
+                        <input type="password" id="settings-current-password" name="currentPassword" placeholder="••••••••">
+                    </div>
+                    <div class="settings-field">
+                        <label for="settings-new-password">New Password</label>
+                        <input type="password" id="settings-new-password" name="newPassword" placeholder="••••••••" minlength="6">
+                    </div>
+                    <div class="settings-field">
+                        <label for="settings-confirm-password">Confirm Password</label>
+                        <input type="password" id="settings-confirm-password" name="confirmPassword" placeholder="••••••••" minlength="6">
+                    </div>
+                    <p class="settings-message settings-message-error" id="settings-password-message" aria-live="polite"></p>
+                    <button type="submit" class="btn-settings">Save Password</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

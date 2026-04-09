@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties - BrickBase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">BrickBase</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="properties.html" class="active">Properties</a></li>
+                <li><a href="professionals.html">Professionals</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="dashboard.html">Project Management</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="login.html" class="btn-primary nav-cta-guest" id="nav-cta-guest">Get Started</a>
+                <div class="nav-profile" id="nav-profile" style="display: none;">
+                    <button type="button" class="nav-profile-trigger" id="nav-profile-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span class="nav-avatar" id="nav-avatar">U</span>
+                        <span class="nav-user-name" id="nav-user-name">User</span>
+                        <span class="nav-dropdown-arrow" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="nav-dropdown" id="nav-dropdown" hidden>
+                        <a href="dashboard.html">Dashboard</a>
+                        <a href="settings.html">Settings</a>
+                        <button type="button" class="nav-dropdown-logout" id="nav-logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-content">
+            <span class="section-tag">PROPERTY MARKETPLACE</span>
+            <h1 class="page-title">Explore Properties</h1>
+            <p class="page-subtitle">Find your perfect residential or commercial property from our curated listings</p>
+        </div>
+    </section>
+
+    <section class="filters-section">
+        <!-- Property Purpose Filter -->
+        <div class="purpose-filter-container">
+            <div class="purpose-filter-label">Property Purpose</div>
+            <div class="purpose-filter-tabs">
+                <button class="purpose-tab active" data-purpose="buy">Buy</button>
+                <button class="purpose-tab" data-purpose="rent">Rent</button>
+                <button class="purpose-tab" data-purpose="pg">PG</button>
+                <button class="purpose-tab" data-purpose="commercial">Commercial</button>
+            </div>
+        </div>
+
+        <div class="filters-container">
+            <div class="filter-group">
+                <label>Property Type</label>
+                <select class="filter-select" id="filter-type">
+                    <option value="All Types">All Types</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="Individual House">Individual House</option>
+                    <option value="Land / Plot">Land / Plot</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Commercial Space">Commercial Space</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Status</label>
+                <select class="filter-select" id="filter-status">
+                    <option value="All Status">All Status</option>
+                    <option value="For Sale">For Sale</option>
+                    <option value="Under Construction">Under Construction</option>
+                    <option value="Ready to Move">Ready to Move</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Price Range</label>
+                <select class="filter-select" id="filter-price">
+                    <option value="Any Price">Any Price</option>
+                    <option value="Under ₹25 Lakh">Under ₹25 Lakh</option>
+                    <option value="₹25-50 Lakh">₹25-50 Lakh</option>
+                    <option value="₹50 Lakh - 1 Cr">₹50 Lakh - 1 Cr</option>
+                    <option value="Above ₹1 Cr">Above ₹1 Cr</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Location</label>
+                <input type="text" class="filter-input" placeholder="Enter city or area">
+            </div>
+            <button class="btn-filter">Apply Filters</button>
+        </div>
+    </section>
+
+    <section class="properties-section">
+        <div class="properties-header">
+            <h2>Featured Properties</h2>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <button type="button" class="btn-primary" id="properties-add-btn">+ Post Property</button>
+                <div class="view-toggle">
+                    <button class="view-btn active">Grid</button>
+                    <button class="view-btn">List</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-form-section" id="properties-add-section" style="display: none; margin-bottom: 24px;">
+            <h3 style="margin-bottom: 16px;">Add New Property</h3>
+            <form id="properties-add-form" class="dashboard-inline-form">
+                <div class="dashboard-form-row">
+                    <div class="dashboard-form-field">
+                        <label for="prop-title">Property Title</label>
+                        <input type="text" id="prop-title" name="title" placeholder="e.g. Luxury Apartment, Bandra West" required>
+                    </div>
+                    <div class="dashboard-form-field">
+                        <label for="prop-type">Type</label>
+                        <select id="prop-type" name="type" required>
+                            <option value="Residential">Residential</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Land">Land</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="dashboard-form-row">
+                    <div class="dashboard-form-field">
+                        <label for="prop-location">Location</label>
+                        <input type="text" id="prop-location" name="location" placeholder="e.g. Mumbai, Maharashtra" required>
+                    </div>
+                    <div class="dashboard-form-field">
+                        <label for="prop-status">Status</label>
+                        <select id="prop-status" name="status" required>
+                            <option value="For Sale">For Sale</option>
+                            <option value="Under Construction">Under Construction</option>
+                            <option value="Ready to Move">Ready to Move</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="dashboard-form-row">
+                    <div class="dashboard-form-field">
+                        <label for="prop-price">Price (in Lakhs)</label>
+                        <input type="number" id="prop-price" name="price" placeholder="e.g. 48.5" step="0.1" required>
+                    </div>
+                    <div class="dashboard-form-field">
+                        <label for="prop-image">Image URL</label>
+                        <input type="text" id="prop-image" name="image" placeholder="https://...">
+                    </div>
+                </div>
+                <div class="dashboard-form-row">
+                    <div class="dashboard-form-field">
+                        <label for="prop-features">Features (comma-separated)</label>
+                        <input type="text" id="prop-features" name="features" placeholder="e.g. 4 Beds, 3 Baths, 3200 sq ft">
+                    </div>
+                </div>
+                <h4 style="margin-top: 20px; margin-bottom: 12px;">Owner Details</h4>
+                <div class="dashboard-form-row">
+                    <div class="dashboard-form-field">
+                        <label for="prop-owner-name">Owner Name</label>
+                        <input type="text" id="prop-owner-name" name="ownerName" placeholder="Full name" required>
+                    </div>
+                    <div class="dashboard-form-field">
+                        <label for="prop-owner-email">Owner Email</label>
+                        <input type="email" id="prop-owner-email" name="ownerEmail" placeholder="owner@email.com" required>
+                    </div>
+                </div>
+                <div class="dashboard-form-row">
+                    <div class="dashboard-form-field">
+                        <label for="prop-owner-phone">Owner Phone</label>
+                        <input type="tel" id="prop-owner-phone" name="ownerPhone" placeholder="+91 98765 43210">
+                    </div>
+                </div>
+                <div class="dashboard-form-actions">
+                    <button type="submit" class="btn-primary-small">Save Property</button>
+                    <button type="button" class="btn-outline-small" id="properties-cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="properties-grid" id="properties-grid">
+            <div class="property-card" data-purpose="buy" data-type="Apartment" data-status="Ready to Move" data-price="48.5" data-location="Mumbai, Maharashtra" data-owner-name="Ramesh Patel" data-owner-email="ramesh.patel@email.com" data-owner-phone="+91 98765 43210">
+                <div class="property-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSgqr9oOlpgHovLCKEdiyDohUr0k1GO9sisA&s" alt="Property">
+                    <div class="property-badge">Featured</div>
+                    <div class="property-status">Ready to Move</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹48.5 Lakh</div>
+                    <h3 class="property-title">Luxury Apartment, Bandra West</h3>
+                    <p class="property-location">📍 Mumbai, Maharashtra</p>
+                    <div class="property-features">
+                        <span>🛏️ 4 Beds</span>
+                        <span>🛁 3 Baths</span>
+                        <span>📐 3,200 sq ft</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="commercial" data-type="Commercial Space" data-status="Under Construction" data-price="125" data-location="Gurugram, Haryana" data-owner-name="Amit Kumar" data-owner-email="amit.kumar@realty.com" data-owner-phone="+91 91234 56789">
+                <div class="property-image">
+                    <img src="https://static01.nyt.com/images/2024/08/02/multimedia/01ny-building-auction-02-zltc/01ny-building-auction-02-zltc-googleFourByThree.jpg" alt="Property">
+                    <div class="property-badge">New</div>
+                    <div class="property-status">Under Construction</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹1.25 Cr</div>
+                    <h3 class="property-title">Corporate Office Tower, DLF Cyber City</h3>
+                    <p class="property-location">📍 Gurugram, Haryana</p>
+                    <div class="property-features">
+                        <span>🏢 Commercial</span>
+                        <span>📅 Q4 2026</span>
+                        <span>📐 12,000 sq ft</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="buy" data-type="Individual House" data-status="For Sale" data-price="32.5" data-location="Bangalore, Karnataka" data-owner-name="Sneha Reddy" data-owner-email="sneha.reddy@email.com" data-owner-phone="+91 98765 12345">
+                <div class="property-image">
+                    <img src="https://media.istockphoto.com/id/940303264/photo/new-development-suburb-in-austin-texas.jpg?s=612x612&w=0&k=20&c=Ed86ho27kQcoO7VfrEDn6v9xuCUkjBhv3e7qd9iZ2bE=" alt="Property">
+                    <div class="property-status">For Sale</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹32.5 Lakh</div>
+                    <h3 class="property-title">3 BHK Independent House, Whitefield</h3>
+                    <p class="property-location">📍 Bangalore, Karnataka</p>
+                    <div class="property-features">
+                        <span>🛏️ 3 Beds</span>
+                        <span>🛁 2 Baths</span>
+                        <span>📐 2,400 sq ft</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="buy" data-type="Villa" data-status="Ready to Move" data-price="59.5" data-location="Pune, Maharashtra" data-owner-name="Vikram Desai" data-owner-email="vikram.desai@email.com" data-owner-phone="+91 99876 54321">
+                <div class="property-image">
+                    <img src="https://res.cloudinary.com/tph-prod/image/upload/v1760990057/Willows_124-Air-Building_5_Models-withlawnedit_ivkmwl.jpg" alt="Property">
+                    <div class="property-badge">Featured</div>
+                    <div class="property-status">Ready to Move</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹59.5 Lakh</div>
+                    <h3 class="property-title">Modern Villa, Koregaon Park</h3>
+                    <p class="property-location">📍 Pune, Maharashtra</p>
+                    <div class="property-features">
+                        <span>🛏️ 3 Beds</span>
+                        <span>🛁 2.5 Baths</span>
+                        <span>📐 2,800 sq ft</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="buy" data-type="Villa" data-status="For Sale" data-price="75" data-location="Goa" data-owner-name="Maria Fernandes" data-owner-email="maria.fernandes@email.com" data-owner-phone="+91 98765 98765">
+                <div class="property-image">
+                    <img src="https://hgtvhome.sndimg.com/content/dam/images/hgtv/fullset/2017/4/3/0/HUHH2017-Waterfront_Tahoe-CA_5.jpg.rend.hgtvcom.1280.960.85.suffix/1491231184973.webp" alt="Property">
+                    <div class="property-status">For Sale</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹75 Lakh</div>
+                    <h3 class="property-title">Beachside Villa, North Goa</h3>
+                    <p class="property-location">📍 Goa</p>
+                    <div class="property-features">
+                        <span>🛏️ 5 Beds</span>
+                        <span>🛁 4 Baths</span>
+                        <span>📐 4,100 sq ft</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="buy" data-type="Apartment" data-status="Under Construction" data-price="42.5" data-location="Chennai, Tamil Nadu" data-owner-name="Karthik Iyer" data-owner-email="karthik.iyer@email.com" data-owner-phone="+91 91234 98765">
+                <div class="property-image">
+                    <img src="https://i.ytimg.com/vi/K8kv4Yv7ltE/maxresdefault.jpg" alt="Property">
+                    <div class="property-badge">New</div>
+                    <div class="property-status">Under Construction</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹42.5 Lakh</div>
+                    <h3 class="property-title">4 BHK Flat, OMR IT Corridor</h3>
+                    <p class="property-location">📍 Chennai, Tamil Nadu</p>
+                    <div class="property-features">
+                        <span>🛏️ 4 Beds</span>
+                        <span>🛁 3 Baths</span>
+                        <span>📐 2,900 sq ft</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="buy" data-type="Apartment" data-status="For Sale" data-price="21" data-location="Hyderabad, Telangana" data-owner-name="Priya Rao" data-owner-email="priya.rao@email.com" data-owner-phone="+91 98765 43210">
+                <div class="property-image">
+                    <img src="https://images.pexels.com/photos/1412235/pexels-photo-1412235.jpeg" alt="Property">
+                    <div class="property-badge">New</div>
+                    <div class="property-status">For Sale</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹21 Lakh</div>
+                    <h3 class="property-title">2 BHK Apartment, Gachibowli</h3>
+                    <p class="property-location">📍 Hyderabad, Telangana</p>
+                    <div class="property-features">
+                        <span>🛏️ 2 Beds</span>
+                        <span>🛁 1 Bath</span>
+                        <span>📐 1,100 sq ft</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="commercial" data-type="Commercial Space" data-status="Ready to Move" data-price="89" data-location="Mumbai, Maharashtra" data-owner-name="Rajesh Shah" data-owner-email="rajesh.shah@commercial.com" data-owner-phone="+91 91234 56789">
+                <div class="property-image">
+                    <img src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg" alt="Property">
+                    <div class="property-badge">Featured</div>
+                    <div class="property-status">Ready to Move</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹89 Lakh</div>
+                    <h3 class="property-title">Retail Showroom, Andheri East</h3>
+                    <p class="property-location">📍 Mumbai, Maharashtra</p>
+                    <div class="property-features">
+                        <span>🏢 Commercial</span>
+                        <span>📐 8,500 sq ft</span>
+                        <span>🚗 40 Parking</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="commercial" data-type="Commercial Space" data-status="For Sale" data-price="64" data-location="Faridabad, Haryana" data-owner-name="Sunil Gupta" data-owner-email="sunil.gupta@email.com" data-owner-phone="+91 98765 11111">
+                <div class="property-image">
+                    <img src="https://images.pexels.com/photos/209296/pexels-photo-209296.jpeg" alt="Property">
+                    <div class="property-status">For Sale</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹64 Lakh</div>
+                    <h3 class="property-title">Warehouse & Godown, NIT</h3>
+                    <p class="property-location">📍 Faridabad, Haryana</p>
+                    <div class="property-features">
+                        <span>🏭 Warehouse</span>
+                        <span>📐 15,000 sq ft</span>
+                        <span>🚚 Loading Docks</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="buy" data-type="Apartment" data-status="Ready to Move" data-price="53" data-location="Kochi, Kerala" data-owner-name="Anjali Nair" data-owner-email="anjali.nair@email.com" data-owner-phone="+91 91234 22222">
+                <div class="property-image">
+                    <img src="https://www.miamicondos.com/wp-content/uploads/2020/01/Beach-House-8-Condos-View.jpg" alt="Property">
+                    <div class="property-badge">Sea View</div>
+                    <div class="property-status">Ready to Move</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹53 Lakh</div>
+                    <h3 class="property-title">Marine Drive Apartment, Kochi</h3>
+                    <p class="property-location">📍 Kochi, Kerala</p>
+                    <div class="property-features">
+                        <span>🛏️ 2 Beds</span>
+                        <span>🛁 2 Baths</span>
+                        <span>🌊 Ocean View</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="buy" data-type="Individual House" data-status="For Sale" data-price="41" data-location="Dehradun, Uttarakhand" data-owner-name="Rohit Singh" data-owner-email="rohit.singh@email.com" data-owner-phone="+91 98765 33333">
+                <div class="property-image">
+                    <img src="https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg" alt="Property">
+                    <div class="property-status">For Sale</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹41 Lakh</div>
+                    <h3 class="property-title">Hillside Bungalow, Rajpur Road</h3>
+                    <p class="property-location">📍 Dehradun, Uttarakhand</p>
+                    <div class="property-features">
+                        <span>🛏️ 3 Beds</span>
+                        <span>🛁 2 Baths</span>
+                        <span>🌲 Forest View</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="commercial" data-type="Commercial Space" data-status="Under Construction" data-price="220" data-location="Mumbai, Maharashtra" data-owner-name="Deepak Mehta" data-owner-email="deepak.mehta@realty.com" data-owner-phone="+91 91234 44444">
+                <div class="property-image">
+                    <img src="https://images.pexels.com/photos/3586966/pexels-photo-3586966.jpeg" alt="Property">
+                    <div class="property-badge">Prime</div>
+                    <div class="property-status">Under Construction</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹2.2 Cr</div>
+                    <h3 class="property-title">Commercial Tower, BKC</h3>
+                    <p class="property-location">📍 Mumbai, Maharashtra</p>
+                    <div class="property-features">
+                        <span>🏢 20 Floors</span>
+                        <span>📐 80,000 sq ft</span>
+                        <span>🚇 Near Transit</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="buy" data-type="Apartment" data-status="Ready to Move" data-price="18.5" data-location="Delhi" data-owner-name="Neha Verma" data-owner-email="neha.verma@email.com" data-owner-phone="+91 98765 55555">
+                <div class="property-image">
+                    <img src="https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg" alt="Property">
+                    <div class="property-status">Ready to Move</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹18.5 Lakh</div>
+                    <h3 class="property-title">Studio Apartment, Dwarka</h3>
+                    <p class="property-location">📍 Delhi</p>
+                    <div class="property-features">
+                        <span>🛏️ Studio</span>
+                        <span>🛁 1 Bath</span>
+                        <span>🚶 Walk to Metro</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="buy" data-type="Land / Plot" data-status="For Sale" data-price="32" data-location="Nashik, Maharashtra" data-owner-name="Suresh Jadhav" data-owner-email="suresh.jadhav@email.com" data-owner-phone="+91 91234 66666">
+                <div class="property-image">
+                    <img src="https://images1.loopnet.com/i2/zvnXw3WL5-GXrcq7qHCimKKIpGgHUypH8knqv3o8ZLM/106/land-property-for-sale-3590-s-mccall-ave-sanger-ca-93657.jpg" alt="Property">
+                    <div class="property-badge">Land</div>
+                    <div class="property-status">For Sale</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹32 Lakh</div>
+                    <h3 class="property-title">Agricultural Land, 10 Acres</h3>
+                    <p class="property-location">📍 Nashik, Maharashtra</p>
+                    <div class="property-features">
+                        <span>🌾 10 Acres</span>
+                        <span>💧 Irrigation</span>
+                        <span>📍 Road Access</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-card" data-purpose="commercial" data-type="Land / Plot" data-status="Under Construction" data-price="45" data-location="Noida, Uttar Pradesh" data-owner-name="Pankaj Agarwal" data-owner-email="pankaj.agarwal@email.com" data-owner-phone="+91 98765 77777">
+                <div class="property-image">
+                    <img src="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg" alt="Property">
+                    <div class="property-badge">Development</div>
+                    <div class="property-status">Under Construction</div>
+                </div>
+                <div class="property-info">
+                    <div class="property-price">₹45 Lakh</div>
+                    <h3 class="property-title">Residential Plot, Sector 50</h3>
+                    <p class="property-location">📍 Noida, Uttar Pradesh</p>
+                    <div class="property-features">
+                        <span>🏗️ Zoned Residential</span>
+                        <span>📐 7 Acres</span>
+                        <span>🛣️ Highway Access</span>
+                    </div>
+                    <div class="property-actions">
+                        <button class="btn-view">View Details</button>
+                        <button class="btn-icon">♡</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rent Properties -->
+        <div class="property-card" data-purpose="rent" data-type="Apartment" data-status="Ready to Move" data-price="25" data-location="Bangalore, Karnataka" data-owner-name="Rahul Sharma" data-owner-email="rahul.sharma@email.com" data-owner-phone="+91 98765 88888">
+            <div class="property-image">
+                <img src="https://cdn.houseplansservices.com/product/81lvqffhnnni2livcdgioec1je/w800x533.png?v=2" alt="Property">
+                <div class="property-badge">For Rent</div>
+                <div class="property-status">Ready to Move</div>
+            </div>
+            <div class="property-info">
+                <div class="property-price">₹25,000/month</div>
+                <h3 class="property-title">2 BHK Apartment, Indiranagar</h3>
+                <p class="property-location">📍 Bangalore, Karnataka</p>
+                <div class="property-features">
+                    <span>🛏️ 2 Beds</span>
+                    <span>🛁 2 Baths</span>
+                    <span>📐 1,200 sq ft</span>
+                </div>
+                <div class="property-actions">
+                    <button class="btn-view">View Details</button>
+                    <button class="btn-icon">♡</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="property-card" data-purpose="rent" data-type="Individual House" data-status="Ready to Move" data-price="35" data-location="Pune, Maharashtra" data-owner-name="Anita Deshmukh" data-owner-email="anita.deshmukh@email.com" data-owner-phone="+91 98765 99999">
+            <div class="property-image">
+                <img src="https://images.pexels.com/photos/186077/pexels-photo-186077.jpeg" alt="Property">
+                <div class="property-badge">For Rent</div>
+                <div class="property-status">Ready to Move</div>
+            </div>
+            <div class="property-info">
+                <div class="property-price">₹35,000/month</div>
+                <h3 class="property-title">3 BHK Independent House, Kothrud</h3>
+                <p class="property-location">📍 Pune, Maharashtra</p>
+                <div class="property-features">
+                    <span>🛏️ 3 Beds</span>
+                    <span>🛁 2 Baths</span>
+                    <span>🏡 Garden</span>
+                </div>
+                <div class="property-actions">
+                    <button class="btn-view">View Details</button>
+                    <button class="btn-icon">♡</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PG Properties -->
+        <div class="property-card" data-purpose="pg" data-type="Apartment" data-status="Ready to Move" data-price="8" data-location="Mumbai, Maharashtra" data-owner-name="Sanjay Patel" data-owner-email="sanjay.patel@email.com" data-owner-phone="+91 98765 00000">
+            <div class="property-image">
+                <img src="https://images.pexels.com/photos/271766/pexels-photo-271766.jpeg" alt="Property">
+                <div class="property-badge">PG Available</div>
+                <div class="property-status">Ready to Move</div>
+            </div>
+            <div class="property-info">
+                <div class="property-price">₹8,000/month</div>
+                <h3 class="property-title">Boys PG, Andheri West</h3>
+                <p class="property-location">📍 Mumbai, Maharashtra</p>
+                <div class="property-features">
+                    <span>🛏️ Sharing</span>
+                    <span>🍳 Food Included</span>
+                    <span>🚶 Near Metro</span>
+                </div>
+                <div class="property-actions">
+                    <button class="btn-view">View Details</button>
+                    <button class="btn-icon">♡</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="property-card" data-purpose="pg" data-type="Apartment" data-status="Ready to Move" data-price="10" data-location="Bangalore, Karnataka" data-owner-name="Kavita Reddy" data-owner-email="kavita.reddy@email.com" data-owner-phone="+91 98765 11111">
+            <div class="property-image">
+                <img src="https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg" alt="Property">
+                <div class="property-badge">PG Available</div>
+                <div class="property-status">Ready to Move</div>
+            </div>
+            <div class="property-info">
+                <div class="property-price">₹10,000/month</div>
+                <h3 class="property-title">Girls PG, Koramangala</h3>
+                <p class="property-location">📍 Bangalore, Karnataka</p>
+                <div class="property-features">
+                    <span>🛏️ Single/Double</span>
+                    <span>🍳 Food Included</span>
+                    <span>🔒 24/7 Security</span>
+                </div>
+                <div class="property-actions">
+                    <button class="btn-view">View Details</button>
+                    <button class="btn-icon">♡</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="pagination">
+            <button class="page-btn">← Previous</button>
+            <button class="page-num active">1</button>
+            <button class="page-num">2</button>
+            <button class="page-num">3</button>
+            <button class="page-num">4</button>
+            <button class="page-btn">Next →</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <span class="logo-icon">◆</span>
+                    <span class="logo-text">BrickBase</span>
+                </div>
+                <p>Your trusted partner in real estate and construction excellence.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="properties.html">Properties</a></li>
+                    <li><a href="professionals.html">Professionals</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BrickBase. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

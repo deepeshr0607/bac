@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BrickBase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">BrickBase</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="properties.html">Properties</a></li>
+                <li><a href="professionals.html">Professionals</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="dashboard.html" class="active">Project Management</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="login.html" class="btn-primary nav-cta-guest" id="nav-cta-guest">Get Started</a>
+                <div class="nav-profile" id="nav-profile" style="display: none;">
+                    <button type="button" class="nav-profile-trigger" id="nav-profile-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span class="nav-avatar" id="nav-avatar">U</span>
+                        <span class="nav-user-name" id="nav-user-name">User</span>
+                        <span class="nav-dropdown-arrow" aria-hidden="true">▼</span>
+                    </button>
+                    <div class="nav-dropdown" id="nav-dropdown" hidden>
+                        <a href="dashboard.html">Dashboard</a>
+                        <a href="settings.html">Settings</a>
+                        <button type="button" class="nav-dropdown-logout" id="nav-logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-section">
+                <div class="user-profile">
+                    <div class="user-avatar" id="dashboard-sidebar-avatar">
+                        <span class="user-avatar-initial" id="dashboard-avatar-letter">J</span>
+                    </div>
+                    <h3 id="dashboard-user-name">John Anderson</h3>
+                    <p id="dashboard-user-email">john.anderson@email.com</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard-overview" class="sidebar-link active">
+                    <span class="link-icon">📊</span>
+                    <span>Overview</span>
+                </a>
+                <a href="#dashboard-projects" class="sidebar-link">
+                    <span class="link-icon">🏗️</span>
+                    <span>My Projects</span>
+                </a>
+                <a href="#dashboard-overview" class="sidebar-link">
+                    <span class="link-icon">💰</span>
+                    <span>Budgets</span>
+                </a>
+                <a href="#dashboard-documents" class="sidebar-link">
+                    <span class="link-icon">📁</span>
+                    <span>Documents</span>
+                </a>
+                <a href="#dashboard-team" class="sidebar-link">
+                    <span class="link-icon">👥</span>
+                    <span>Team</span>
+                </a>
+                <a href="#dashboard-schedule" class="sidebar-link">
+                    <span class="link-icon">📅</span>
+                    <span>Schedule</span>
+                </a>
+                <a href="settings.html" class="sidebar-link">
+                    <span class="link-icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="dashboard-main">
+            <div id="dashboard-overview" class="dashboard-overview-block">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Welcome back, <span id="dashboard-welcome-name">John</span></h1>
+                    <p>Here's what's happening with your projects today</p>
+                </div>
+                <button type="button" class="btn-primary" id="dashboard-add-project-btn">+ Add Project</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">🏗️</span>
+                        <span class="stat-trend up">+12%</span>
+                    </div>
+                    <div class="stat-value" id="dashboard-stat-projects">3</div>
+                    <div class="stat-label">Active Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">✓</span>
+                        <span class="stat-trend up">+8%</span>
+                    </div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Completed Tasks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">💰</span>
+                        <span class="stat-trend">On Track</span>
+                    </div>
+                    <div class="stat-value">₹1.2 Cr</div>
+                    <div class="stat-label">Total Budget</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-icon">👥</span>
+                        <span class="stat-trend up">+3</span>
+                    </div>
+                    <div class="stat-value" id="dashboard-stat-team">4</div>
+                    <div class="stat-label">Team Members</div>
+                </div>
+            </div>
+            </div>
+
+            <section class="dashboard-section dashboard-form-section" id="dashboard-add-project-section" style="display: none;">
+                <h2>Add New Project</h2>
+                <form id="dashboard-add-project-form" class="dashboard-inline-form">
+                    <div class="dashboard-form-row">
+                        <div class="dashboard-form-field">
+                            <label for="project-name">Project Name</label>
+                            <input type="text" id="project-name" name="name" placeholder="e.g. Villa Construction" required>
+                        </div>
+                        <div class="dashboard-form-field">
+                            <label for="project-location">Location</label>
+                            <input type="text" id="project-location" name="location" placeholder="e.g. Mumbai, Maharashtra" required>
+                        </div>
+                    </div>
+                    <div class="dashboard-form-row">
+                        <div class="dashboard-form-field">
+                            <label for="project-budget">Budget</label>
+                            <input type="text" id="project-budget" name="budget" placeholder="e.g. ₹50 Lakh" required>
+                        </div>
+                        <div class="dashboard-form-field">
+                            <label for="project-timeline">Timeline</label>
+                            <input type="text" id="project-timeline" name="timeline" placeholder="e.g. 6 months" required>
+                        </div>
+                    </div>
+                    <div class="dashboard-form-actions">
+                        <button type="submit" class="btn-primary-small">Save Project</button>
+                        <button type="button" class="btn-outline-small" id="dashboard-cancel-project">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="dashboard-projects" class="dashboard-section">
+                <div class="section-header-dash">
+                    <h2>My Projects</h2>
+                </div>
+                <div class="projects-list" id="dashboard-projects-list">
+                </div>
+            </section>
+
+            <section id="dashboard-team" class="dashboard-section">
+                <div class="section-header-dash">
+                    <h2>Team</h2>
+                    <button type="button" class="btn-outline-small" id="dashboard-add-team-btn">Add Team Member</button>
+                </div>
+                <div class="dashboard-form-section" id="dashboard-add-team-section" style="display: none;">
+                    <form id="dashboard-add-team-form" class="dashboard-inline-form">
+                        <div class="dashboard-form-row">
+                            <div class="dashboard-form-field">
+                                <label for="team-name">Name</label>
+                                <input type="text" id="team-name" name="name" placeholder="Full name" required>
+                            </div>
+                            <div class="dashboard-form-field">
+                                <label for="team-role">Role</label>
+                                <input type="text" id="team-role" name="role" placeholder="Builder / Architect / Engineer" required>
+                            </div>
+                            <div class="dashboard-form-field">
+                                <label for="team-contact">Contact</label>
+                                <input type="text" id="team-contact" name="contact" placeholder="Phone or email">
+                            </div>
+                        </div>
+                        <div class="dashboard-form-actions">
+                            <button type="submit" class="btn-primary-small">Save</button>
+                            <button type="button" class="btn-outline-small" id="dashboard-cancel-team">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                <ul class="dashboard-team-list" id="dashboard-team-list">
+                </ul>
+            </section>
+
+            <section id="dashboard-documents" class="dashboard-section">
+                <div class="section-header-dash">
+                    <h2>Documents</h2>
+                </div>
+                <div class="dashboard-docs-upload">
+                    <label for="dashboard-doc-input" class="btn-outline-small">Choose File</label>
+                    <input type="file" id="dashboard-doc-input" style="display: none;" multiple>
+                    <span class="dashboard-docs-hint">File name will be saved (no real upload)</span>
+                </div>
+                <ul class="dashboard-docs-list" id="dashboard-documents-list">
+                </ul>
+            </section>
+
+            <div id="dashboard-schedule" class="dashboard-columns">
+                <section class="dashboard-section">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">📄</div>
+                            <div class="activity-content">
+                                <p><strong>New document uploaded</strong></p>
+                                <p class="activity-detail">Floor plans for Modern Villa - Final revision</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">✓</div>
+                            <div class="activity-content">
+                                <p><strong>Task completed</strong></p>
+                                <p class="activity-detail">Foundation inspection passed</p>
+                                <span class="activity-time">5 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">👥</div>
+                            <div class="activity-content">
+                                <p><strong>Team member added</strong></p>
+                                <p class="activity-detail">Sarah Mitchell joined as Lead Architect</p>
+                                <span class="activity-time">1 day ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">💬</div>
+                            <div class="activity-content">
+                                <p><strong>New comment</strong></p>
+                                <p class="activity-detail">James Rodriguez commented on material selection</p>
+                                <span class="activity-time">2 days ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">📅</div>
+                            <div class="activity-content">
+                                <p><strong>Milestone reached</strong></p>
+                                <p class="activity-detail">Electrical work 50% complete</p>
+                                <span class="activity-time">3 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-section">
+                    <h2>Upcoming Tasks</h2>
+                    <div class="tasks-list">
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <div class="task-content">
+                                <p class="task-title">Review contractor proposals</p>
+                                <p class="task-meta">Modern Villa • Due tomorrow</p>
+                            </div>
+                            <span class="priority-high">High</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <div class="task-content">
+                                <p class="task-title">Schedule site inspection</p>
+                                <p class="task-meta">Office Renovation • Due in 3 days</p>
+                            </div>
+                            <span class="priority-medium">Medium</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <div class="task-content">
+                                <p class="task-title">Approve material orders</p>
+                                <p class="task-meta">Residential Addition • Due in 5 days</p>
+                            </div>
+                            <span class="priority-medium">Medium</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox" checked>
+                            <div class="task-content">
+                                <p class="task-title">Update budget spreadsheet</p>
+                                <p class="task-meta">Modern Villa • Completed</p>
+                            </div>
+                            <span class="priority-low">Low</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <div class="task-content">
+                                <p class="task-title">Client meeting preparation</p>
+                                <p class="task-meta">Office Renovation • Due next week</p>
+                            </div>
+                            <span class="priority-low">Low</span>
+                        </div>
+                    </div>
+                    <button class="btn-outline-small full-width">View All Tasks</button>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
